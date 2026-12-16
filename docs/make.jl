@@ -1,4 +1,4 @@
-using Documenter, LifeSimulator, Literate
+using Documenter, DocumenterCodeBlocks, LifeSimulator, Literate
 
 function julia_files(dir)
   files = reduce(vcat, [joinpath(root, file) for (root, dirs, files) in walkdir(dir) for file in files])
@@ -35,6 +35,7 @@ makedocs(;
     ],
     "Reference" => "reference.md",
   ],
+  plugins = [CodeBlocks()],
   repo = "https://github.com/JuliaActuary/LifeSimulator.jl/blob/{commit}{path}#L{line}",
   sitename = "LifeSimulator.jl",
   authors = "Cédric Belmant, Matthew Caseres",
